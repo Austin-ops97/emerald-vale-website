@@ -23,6 +23,9 @@ npm run build
 1. Push this project to a GitHub repository.
 2. In Vercel, choose **Add New → Project**.
 3. Import the GitHub repository.
-4. Leave the framework preset as **Next.js** and click **Deploy**.
+4. Leave the root directory as the repository root.
+5. Leave the framework preset as **Next.js** and click **Deploy**.
+
+The included `vercel.json` pins the install command to `npm ci` and the build command to `npm run build`.
 
 No environment variables are required for the current marketing site. The inquiry form is currently a front-end preview; connect it to an inbox, CRM, or form service before using it for public lead capture.
