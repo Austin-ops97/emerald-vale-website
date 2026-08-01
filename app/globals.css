@@ -191,6 +191,24 @@ button {
   transform-origin: left;
 }
 
+.main-nav > .admin-portal-link {
+  border: 1px solid rgba(223, 183, 94, 0.42);
+  border-radius: 999px;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  padding: 10px 17px;
+  text-transform: uppercase;
+}
+
+.main-nav > .admin-portal-link::after {
+  display: none;
+}
+
+.main-nav > .admin-portal-link:hover {
+  background: rgba(185, 139, 55, 0.1);
+  border-color: var(--gold-light);
+}
+
 .nav-project-button {
   display: none !important;
 }
@@ -2180,6 +2198,15 @@ button {
     font-family: var(--font-display);
     font-size: 24px;
     padding: 17px 0;
+  }
+
+  .main-nav > .admin-portal-link {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    letter-spacing: normal;
+    padding: 17px 0;
+    text-transform: none;
   }
 
   .nav-project-button {
