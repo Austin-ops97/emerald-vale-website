@@ -194,6 +194,9 @@ export default function Home() {
             <a href="#platform" onClick={closeMenu}>Platform</a>
             <a href="#approach" onClick={closeMenu}>Approach</a>
             <a href="#company" onClick={closeMenu}>Company</a>
+            <a className="admin-portal-link" href="https://www.emeraldvalestudios.online" onClick={closeMenu}>
+              Admin
+            </a>
             <button className="button button-outline nav-project-button" onClick={openInquiry} type="button">
               Start a project
             </button>
