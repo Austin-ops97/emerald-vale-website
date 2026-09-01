@@ -157,6 +157,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState("sell");
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquirySent, setInquirySent] = useState(false);
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryError, setInquiryError] = useState("");
 
   const platform = useMemo(
     () => platformTabs.find((tab) => tab.id === activeTab) ?? platformTabs[0],
@@ -169,12 +171,30 @@ export default function Home() {
 
   function openInquiry() {
     setInquirySent(false);
+    setInquiryError("");
     setInquiryOpen(true);
     setMenuOpen(false);
   }
 
-  function submitInquiry(event: FormEvent<HTMLFormElement>) {
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setInquirySubmitting(true);
+    setInquiryError("");
+
+    const form = event.currentTarget;
+    const response = await fetch("/api/project-inquiry", {
+      body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    });
+
+    setInquirySubmitting(false);
+
+    if (!response.ok) {
+      setInquiryError("We couldn’t send your inquiry. Please try again or email us directly.");
+      return;
+    }
+
     setInquirySent(true);
   }
 
@@ -625,8 +645,11 @@ export default function Home() {
                     </select>
                   </label>
                   <label>Project context<textarea name="message" placeholder="Tell us what you want to improve, launch, or replace." required rows={4} /></label>
-                  <button className="button button-primary modal-submit" type="submit">Send inquiry <Icon name="arrow" size={17} /></button>
-                  <small className="form-note">Preview form — delivery details will be connected before public launch.</small>
+                  <button className="button button-primary modal-submit" disabled={inquirySubmitting} type="submit">
+                    {inquirySubmitting ? "Sending…" : "Send inquiry"} {!inquirySubmitting && <Icon name="arrow" size={17} />}
+                  </button>
+                  {inquiryError && <p className="form-error" role="alert">{inquiryError}</p>}
+                  <small className="form-note">Your inquiry will be sent to the Emerald Vale team.</small>
                 </form>
               </>
             ) : (
@@ -634,7 +657,7 @@ export default function Home() {
                 <span><Icon name="check" size={28} /></span>
                 <p className="eyebrow">Inquiry prepared</p>
                 <h2>Strong start.</h2>
-                <p>The form experience is ready. Connect the Emerald Vale business inbox before launch to begin receiving submissions.</p>
+                <p>Your inquiry was sent to the Emerald Vale team. We’ll be in touch soon.</p>
                 <button className="button button-outline" onClick={() => setInquiryOpen(false)} type="button">Return to the site</button>
               </div>
             )}
